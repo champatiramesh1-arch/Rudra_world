@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudra World - Student Targets</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Mentor Section */
+        .mentor-section {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .mentor-label {
+            font-size: 1rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+        }
+
+        .mentor-name {
+            font-size: 1.8rem;
+            font-weight: 900; /* Extra Bold */
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Target Input */
+        .target-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            width: 70%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-set {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-set:hover {
+            background-color: #34495e;
+        }
+
+        /* Timer Section */
+        .timer-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 20px 0;
+            font-family: monospace;
+        }
+
+        .btn-start {
+            background-color: var(--accent);
+            color: white;
+            font-size: 1.2rem;
+            padding: 15px 50px;
+        }
+
+        .btn-start:hover {
+            background-color: #c0392b;
+        }
+
+        .status-text {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #7f8c8d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary);
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RUDRA WORLD</h1>
+    </header>
+
+    <!-- Mentor Section -->
+    <div class="mentor-section">
+        <div class="mentor-label">Mentor / App Holder</div>
+        <div class="mentor-name">RUDRA PRASAD CHAMPATI</div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Target Setting Section -->
+        <div class="target-box">
+            <h2>Set Your Target</h2>
+            <p>What do you want to achieve today?</p>
+            <input type="text" id="targetInput" placeholder="e.g., Finish Math Chapter 4">
+            <br>
+            <button class="btn-set" onclick="setTarget()">Set Target</button>
+            <h3 id="currentTarget" style="margin-top: 20px; color: var(--primary);"></h3>
+        </div>
+
+        <!-- Timer Section -->
+        <div class="timer-box">
+            <h2>Focus Timer</h2>
+            <p>Set a timer to work on your target.</p>
+            
+            <div class="timer-display" id="timer">25:00</div>
+            
+            <button class="btn-start" onclick="startTimer()">Start Focus</button>
+            <button class="btn-set" onclick="resetTimer()" style="background-color: #95a5a6; margin-left: 10px;">Reset</button>
+            
+            <p class="status-text" id="status">Ready to study?</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Rudra World. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        
+        let timeLeft = 25 * 60; // 25 minutes in seconds
+        let timerId = null;
+
+        function updateDisplay() {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            
+            // Add leading zero if seconds are less than 10
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            document.getElementById('timer').innerText = `${minutes}:${seconds}`;
+        }
+
+        function startTimer() {
+            if (timerId) return; // Prevent multiple clicks
+            
+            document.getElementById('status').innerText = "Focus Mode: Active!";
+            document.getElementById('status').style.color = "var(--accent)";
+            
+            timerId = setInterval(() => {
+                if (timeLeft === 0) {
+                    clearInterval(timerId);
+                    timerId = null;
+                    alert("Time is up! Great job!");
+                    document.getElementById('status').innerText = "Time is up!";
+                } else {
+                    timeLeft--;
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = 25 * 60;
+            updateDisplay();
+            document.getElementById('status').innerText = "Ready to study?";
+            document.getElementById('status').style.color = "#7f8c8d";
+        }
+
+        function setTarget() {
+            const input = document.getElementById('targetInput');
+            const display = document.getElementById('currentTarget');
+            
+            if(input.value.trim() !== "") {
+                display.innerText = "Current Target: " + input.value;
+            } else {
+                alert("Please enter a target first!");
+            }
+        }
+    </script>
+
+</body>
+  </html>
